@@ -6,3 +6,4 @@ PyJWT
 pwdlib[argon2]
 sqlalchemy
 psycopg[binary]
+psycopg2-binary
