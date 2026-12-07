@@ -25,11 +25,27 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 
 app = FastAPI(title="Nexora AI")
 
+# ==========================================
+# CORS CONFIGURATION
+# ==========================================
+
+allowed_origins = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://nexora-ai-chatbot-delta.vercel.app",
+    "https://nexora-ai-chatbot-9e9m2skoz-abhay-a8d3.vercel.app"
+]
+
+client_url = os.getenv("CLIENT_URL", "").strip().rstrip("/")
+
+if client_url:
+    allowed_origins.append(client_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        os.getenv("CLIENT_URL", "http://localhost:5173")
-    ],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://nexora-ai-chatbot-[a-z0-9]+-abhay-a8d3\.vercel\.app",
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
 )
@@ -122,7 +138,7 @@ def health():
         "provider": "Groq",
         "model": os.getenv(
             "GROQ_MODEL",
-            "openai/gpt-oss-120b"
+            "llama-3.3-70b-versatile"
         ),
         "api_key_configured": bool(
             os.getenv("GROQ_API_KEY")
