@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+httpx
+PyJWT
+pwdlib[argon2]
+sqlalchemy
+psycopg[binary]

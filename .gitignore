@@ -1,0 +1,31 @@
+.env
+.venv/
+__pycache__/
+*.db
+node_modules/
+dist/
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend
+node_modules/
+dist/
+
+# Deployment
+.vercel/
+
+# Logs
+*.log
